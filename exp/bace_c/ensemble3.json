@@ -1,0 +1,144 @@
+{
+  "name": "ensemble3",
+  "metrics_tta": {
+    "train": {
+      "accuracy": 0.7687242798353909,
+      "balanced_accuracy": 0.7637492027670116,
+      "auc": 0.84666415913043,
+      "f1": 0.7361502347417841,
+      "sensitivity": 0.6987522281639929,
+      "specificity": 0.8287461773700305,
+      "confusion_matrix": [
+        [
+          542,
+          112
+        ],
+        [
+          169,
+          392
+        ]
+      ],
+      "threshold": 0.4926
+    },
+    "val": {
+      "accuracy": 0.7818181818181819,
+      "balanced_accuracy": 0.7744444444444445,
+      "auc": 0.8041481481481483,
+      "f1": 0.7428571428571429,
+      "sensitivity": 0.6933333333333334,
+      "specificity": 0.8555555555555555,
+      "confusion_matrix": [
+        [
+          77,
+          13
+        ],
+        [
+          23,
+          52
+        ]
+      ],
+      "threshold": 0.4926
+    },
+    "test": {
+      "accuracy": 0.7368421052631579,
+      "balanced_accuracy": 0.7139860139860139,
+      "auc": 0.7864801864801865,
+      "f1": 0.6464646464646465,
+      "sensitivity": 0.5818181818181818,
+      "specificity": 0.8461538461538461,
+      "confusion_matrix": [
+        [
+          66,
+          12
+        ],
+        [
+          23,
+          32
+        ]
+      ],
+      "threshold": 0.4926
+    },
+    "threshold": 0.4926,
+    "members": [
+      "ref2_EfficientNetV2B0_s42",
+      "seed21_ref2_EfficientNetV2B0_s42",
+      "screen_EfficientNetV2B0"
+    ]
+  },
+  "metrics": {
+    "train": {
+      "accuracy": 0.7687242798353909,
+      "balanced_accuracy": 0.7637492027670116,
+      "auc": 0.84666415913043,
+      "f1": 0.7361502347417841,
+      "sensitivity": 0.6987522281639929,
+      "specificity": 0.8287461773700305,
+      "confusion_matrix": [
+        [
+          542,
+          112
+        ],
+        [
+          169,
+          392
+        ]
+      ],
+      "threshold": 0.4926
+    },
+    "val": {
+      "accuracy": 0.7818181818181819,
+      "balanced_accuracy": 0.7744444444444445,
+      "auc": 0.8041481481481483,
+      "f1": 0.7428571428571429,
+      "sensitivity": 0.6933333333333334,
+      "specificity": 0.8555555555555555,
+      "confusion_matrix": [
+        [
+          77,
+          13
+        ],
+        [
+          23,
+          52
+        ]
+      ],
+      "threshold": 0.4926
+    },
+    "test": {
+      "accuracy": 0.7368421052631579,
+      "balanced_accuracy": 0.7139860139860139,
+      "auc": 0.7864801864801865,
+      "f1": 0.6464646464646465,
+      "sensitivity": 0.5818181818181818,
+      "specificity": 0.8461538461538461,
+      "confusion_matrix": [
+        [
+          66,
+          12
+        ],
+        [
+          23,
+          32
+        ]
+      ],
+      "threshold": 0.4926
+    },
+    "threshold": 0.4926,
+    "members": [
+      "ref2_EfficientNetV2B0_s42",
+      "seed21_ref2_EfficientNetV2B0_s42",
+      "screen_EfficientNetV2B0"
+    ]
+  },
+  "mean_epoch_time_s": null,
+  "total_train_time_s": null,
+  "n_params": null,
+  "history": {},
+  "config": {
+    "members": [
+      "ref2_EfficientNetV2B0_s42",
+      "seed21_ref2_EfficientNetV2B0_s42",
+      "screen_EfficientNetV2B0"
+    ]
+  }
+}

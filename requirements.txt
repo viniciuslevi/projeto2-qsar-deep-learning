@@ -1,0 +1,8 @@
+# Python 3.12 (o wheel do TensorFlow 2.20 para 3.13 falha ao carregar)
+tensorflow[and-cuda]==2.20.0
+scikit-learn
+matplotlib
+pandas
+nbformat
+nbconvert
+jupyter

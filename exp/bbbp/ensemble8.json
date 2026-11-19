@@ -1,0 +1,159 @@
+{
+  "name": "ensemble8",
+  "metrics_tta": {
+    "train": {
+      "accuracy": 0.9624615384615385,
+      "balanced_accuracy": 0.9472273669491837,
+      "auc": 0.9937670440374999,
+      "f1": 0.9751729751729752,
+      "sensitivity": 0.9771615008156607,
+      "specificity": 0.9172932330827067,
+      "confusion_matrix": [
+        [
+          366,
+          33
+        ],
+        [
+          28,
+          1198
+        ]
+      ],
+      "threshold": 0.3217
+    },
+    "val": {
+      "accuracy": 0.8970588235294118,
+      "balanced_accuracy": 0.7753048780487805,
+      "auc": 0.8963414634146342,
+      "f1": 0.9384164222873901,
+      "sensitivity": 0.975609756097561,
+      "specificity": 0.575,
+      "confusion_matrix": [
+        [
+          23,
+          17
+        ],
+        [
+          4,
+          160
+        ]
+      ],
+      "threshold": 0.3217
+    },
+    "test": {
+      "accuracy": 0.875,
+      "balanced_accuracy": 0.7669214843127887,
+      "auc": 0.8579391622869884,
+      "f1": 0.9240121580547113,
+      "sensitivity": 0.9440993788819876,
+      "specificity": 0.5897435897435898,
+      "confusion_matrix": [
+        [
+          23,
+          16
+        ],
+        [
+          9,
+          152
+        ]
+      ],
+      "threshold": 0.3217
+    },
+    "threshold": 0.3217,
+    "members": [
+      "screen_ConvNeXtTiny",
+      "ref1_ConvNeXtTiny_s42",
+      "seed1_screen_ConvNeXtTiny",
+      "ref3_ConvNeXtTiny_s42",
+      "seed13_screen_ConvNeXtTiny",
+      "ref4_ConvNeXtTiny_s42",
+      "ref0_ConvNeXtTiny_s42",
+      "seed7_screen_ConvNeXtTiny"
+    ]
+  },
+  "metrics": {
+    "train": {
+      "accuracy": 0.9624615384615385,
+      "balanced_accuracy": 0.9472273669491837,
+      "auc": 0.9937670440374999,
+      "f1": 0.9751729751729752,
+      "sensitivity": 0.9771615008156607,
+      "specificity": 0.9172932330827067,
+      "confusion_matrix": [
+        [
+          366,
+          33
+        ],
+        [
+          28,
+          1198
+        ]
+      ],
+      "threshold": 0.3217
+    },
+    "val": {
+      "accuracy": 0.8970588235294118,
+      "balanced_accuracy": 0.7753048780487805,
+      "auc": 0.8963414634146342,
+      "f1": 0.9384164222873901,
+      "sensitivity": 0.975609756097561,
+      "specificity": 0.575,
+      "confusion_matrix": [
+        [
+          23,
+          17
+        ],
+        [
+          4,
+          160
+        ]
+      ],
+      "threshold": 0.3217
+    },
+    "test": {
+      "accuracy": 0.875,
+      "balanced_accuracy": 0.7669214843127887,
+      "auc": 0.8579391622869884,
+      "f1": 0.9240121580547113,
+      "sensitivity": 0.9440993788819876,
+      "specificity": 0.5897435897435898,
+      "confusion_matrix": [
+        [
+          23,
+          16
+        ],
+        [
+          9,
+          152
+        ]
+      ],
+      "threshold": 0.3217
+    },
+    "threshold": 0.3217,
+    "members": [
+      "screen_ConvNeXtTiny",
+      "ref1_ConvNeXtTiny_s42",
+      "seed1_screen_ConvNeXtTiny",
+      "ref3_ConvNeXtTiny_s42",
+      "seed13_screen_ConvNeXtTiny",
+      "ref4_ConvNeXtTiny_s42",
+      "ref0_ConvNeXtTiny_s42",
+      "seed7_screen_ConvNeXtTiny"
+    ]
+  },
+  "mean_epoch_time_s": null,
+  "total_train_time_s": null,
+  "n_params": null,
+  "history": {},
+  "config": {
+    "members": [
+      "screen_ConvNeXtTiny",
+      "ref1_ConvNeXtTiny_s42",
+      "seed1_screen_ConvNeXtTiny",
+      "ref3_ConvNeXtTiny_s42",
+      "seed13_screen_ConvNeXtTiny",
+      "ref4_ConvNeXtTiny_s42",
+      "ref0_ConvNeXtTiny_s42",
+      "seed7_screen_ConvNeXtTiny"
+    ]
+  }
+}

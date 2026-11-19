@@ -1,0 +1,144 @@
+{
+  "name": "ensemble3",
+  "metrics_tta": {
+    "train": {
+      "accuracy": 0.9457177322074789,
+      "balanced_accuracy": 0.9063284011859962,
+      "auc": 0.9991518417151328,
+      "f1": 0.8955916473317865,
+      "sensitivity": 0.8143459915611815,
+      "specificity": 0.9983108108108109,
+      "confusion_matrix": [
+        [
+          591,
+          1
+        ],
+        [
+          44,
+          193
+        ]
+      ],
+      "threshold": 0.7569
+    },
+    "val": {
+      "accuracy": 0.7864077669902912,
+      "balanced_accuracy": 0.5871794871794872,
+      "auc": 0.7005128205128205,
+      "f1": 0.3125,
+      "sensitivity": 0.2,
+      "specificity": 0.9743589743589743,
+      "confusion_matrix": [
+        [
+          76,
+          2
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "threshold": 0.7569
+    },
+    "test": {
+      "accuracy": 0.7572815533980582,
+      "balanced_accuracy": 0.6621909633418585,
+      "auc": 0.8137254901960784,
+      "f1": 0.5098039215686274,
+      "sensitivity": 0.38235294117647056,
+      "specificity": 0.9420289855072463,
+      "confusion_matrix": [
+        [
+          65,
+          4
+        ],
+        [
+          21,
+          13
+        ]
+      ],
+      "threshold": 0.7569
+    },
+    "threshold": 0.7569,
+    "members": [
+      "seed7_v_plain288_ConvNeXtTiny",
+      "v_plain288_ConvNeXtTiny",
+      "ref2_ConvNeXtTiny_s42"
+    ]
+  },
+  "metrics": {
+    "train": {
+      "accuracy": 0.9457177322074789,
+      "balanced_accuracy": 0.9063284011859962,
+      "auc": 0.9991518417151328,
+      "f1": 0.8955916473317865,
+      "sensitivity": 0.8143459915611815,
+      "specificity": 0.9983108108108109,
+      "confusion_matrix": [
+        [
+          591,
+          1
+        ],
+        [
+          44,
+          193
+        ]
+      ],
+      "threshold": 0.7569
+    },
+    "val": {
+      "accuracy": 0.7864077669902912,
+      "balanced_accuracy": 0.5871794871794872,
+      "auc": 0.7005128205128205,
+      "f1": 0.3125,
+      "sensitivity": 0.2,
+      "specificity": 0.9743589743589743,
+      "confusion_matrix": [
+        [
+          76,
+          2
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "threshold": 0.7569
+    },
+    "test": {
+      "accuracy": 0.7572815533980582,
+      "balanced_accuracy": 0.6621909633418585,
+      "auc": 0.8137254901960784,
+      "f1": 0.5098039215686274,
+      "sensitivity": 0.38235294117647056,
+      "specificity": 0.9420289855072463,
+      "confusion_matrix": [
+        [
+          65,
+          4
+        ],
+        [
+          21,
+          13
+        ]
+      ],
+      "threshold": 0.7569
+    },
+    "threshold": 0.7569,
+    "members": [
+      "seed7_v_plain288_ConvNeXtTiny",
+      "v_plain288_ConvNeXtTiny",
+      "ref2_ConvNeXtTiny_s42"
+    ]
+  },
+  "mean_epoch_time_s": null,
+  "total_train_time_s": null,
+  "n_params": null,
+  "history": {},
+  "config": {
+    "members": [
+      "seed7_v_plain288_ConvNeXtTiny",
+      "v_plain288_ConvNeXtTiny",
+      "ref2_ConvNeXtTiny_s42"
+    ]
+  }
+}

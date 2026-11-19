@@ -1,0 +1,400 @@
+<meta name="dash-one-writer">
+<style>
+  .pg { display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+  .pg h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium);
+           margin: 0 0 var(--cds-gap-sm); }
+  .pg p { margin: 0; }
+  .lead { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 68ch; }
+  .cards { display: grid; gap: var(--cds-gap-md);
+           grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card { background: var(--color-panel); border: 1px solid var(--color-border-line);
+          border-radius: var(--cds-radius); padding: var(--cds-pad-lg);
+          display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .card h3 { margin: 0; font-size: var(--cds-font-size-body);
+             font-weight: var(--cds-font-weight-medium); }
+  .big { font-family: var(--font-anthropic-serif); font-size: 2.4rem; line-height: 1;
+         font-variant-numeric: tabular-nums; }
+  .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption);
+         display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 9px;
+          font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line);
+          align-self: flex-start; }
+  .chart-box { min-height: 260px; position: relative; }
+  .tbl-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption);
+          font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-line);
+           white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2),
+  th:nth-child(3), td:nth-child(3) { text-align: left; }
+  thead th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover);
+         border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover);
+         border-radius: var(--cds-radius); padding: 6px 9px; font-size: var(--cds-font-size-caption);
+         color: var(--color-fg); white-space: nowrap; }
+  .steps { display: flex; flex-direction: column; gap: var(--cds-gap-sm); padding: 0; margin: 0;
+           list-style: none; }
+  .steps li { display: flex; gap: var(--cds-gap-sm); align-items: baseline;
+              font-size: var(--cds-font-size-body); }
+  .steps .mark { width: 1.2em; flex: none; color: var(--color-fg-muted); }
+  details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
+  summary { cursor: pointer; color: var(--color-fg-muted);
+            font-size: var(--cds-font-size-caption); }
+  details p { margin-top: var(--cds-gap-sm); color: var(--color-fg-muted);
+              font-size: var(--cds-font-size-caption); max-width: 72ch; }
+</style>
+
+<div class="pg">
+
+  <p class="lead" data-read lang="pt-BR">
+    Seis modelos: CNN do zero e fine-tuning de backbone ImageNet, em cada um dos três datasets de
+    imagens moleculares 3D. Até agora foram concluídas
+    <b data-draw="n_exec" data-source="n_exec">—</b> execuções de busca de configuração, e a melhor
+    acurácia de teste alcançada é de <b data-draw="recorde" data-source="recorde">—</b>
+    em <b data-draw="recorde_ds" data-source="recorde_ds">—</b>.
+    A seleção de configuração usa apenas o conjunto de validação.
+  </p>
+
+  <section id="situacao">
+    <h2>Melhor acurácia de teste por dataset</h2>
+    <div class="cards">
+      <div class="card" id="card-bbbp">
+        <h3>BBBP — penetração da barreira hematoencefálica</h3>
+        <div class="big" data-draw="ft_bbbp" data-source="melhores" data-field="ft"
+             data-where="dataset=BBBP">—</div>
+        <span class="pill" data-draw="pill_bbbp">—</span>
+        <div class="sub">
+          <span>CNN do zero: <b data-draw="sc_bbbp" data-source="melhores" data-field="scratch"
+                data-where="dataset=BBBP">—</b></span>
+          <span>Classe majoritária: <b data-draw="tr_bbbp" data-source="melhores"
+                data-field="trivial" data-where="dataset=BBBP">—</b></span>
+        </div>
+      </div>
+      <div class="card" id="card-bace">
+        <h3>BACE_C — inibição da enzima BACE-1</h3>
+        <div class="big" data-draw="ft_bace" data-source="melhores" data-field="ft"
+             data-where="dataset=BACE_C">—</div>
+        <span class="pill" data-draw="pill_bace">—</span>
+        <div class="sub">
+          <span>CNN do zero: <b data-draw="sc_bace" data-source="melhores" data-field="scratch"
+                data-where="dataset=BACE_C">—</b></span>
+          <span>Classe majoritária: <b data-draw="tr_bace" data-source="melhores"
+                data-field="trivial" data-where="dataset=BACE_C">—</b></span>
+        </div>
+      </div>
+      <div class="card" id="card-tox">
+        <h3>Toxicidade — sinalização de toxicidade</h3>
+        <div class="big" data-draw="ft_tox" data-source="melhores" data-field="ft"
+             data-where="dataset=Toxicidade">—</div>
+        <span class="pill" data-draw="pill_tox">—</span>
+        <div class="sub">
+          <span>CNN do zero: <b data-draw="sc_tox" data-source="melhores" data-field="scratch"
+                data-where="dataset=Toxicidade">—</b></span>
+          <span>Classe majoritária: <b data-draw="tr_tox" data-source="melhores"
+                data-field="trivial" data-where="dataset=Toxicidade">—</b></span>
+        </div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top: var(--cds-gap-md)">
+      O número grande é o fine-tuning, que é a abordagem mais forte. "Classe majoritária" é o acerto
+      de quem chuta sempre a classe mais frequente do teste: é o piso que um modelo precisa superar
+      para ter valor.
+    </p>
+  </section>
+
+  <section id="comparacao">
+    <h2>Cada execução, acurácia de teste</h2>
+    <div class="chart-box" data-draw="grafico" data-source="runs"></div>
+  </section>
+
+  <section id="etapas">
+    <h2>Etapas</h2>
+    <ul class="steps">
+      <li><span class="mark">✓</span><span>Ambiente com TensorFlow 2.20 na GPU e dados extraídos e conferidos</span></li>
+      <li><span class="mark">✓</span><span>Biblioteca de treino: augmentação comum às duas abordagens, pesos de classe, fine-tuning em dois estágios, EarlyStopping e ModelCheckpoint</span></li>
+      <li><span class="mark" data-draw="m_sweep">·</span><span data-draw="t_sweep">—</span></li>
+      <li><span class="mark">·</span><span>Treino final dos 6 modelos com a melhor configuração e múltiplas sementes</span></li>
+      <li><span class="mark">·</span><span>Três notebooks, curvas de aprendizado, matrizes de confusão e tabela comparativa</span></li>
+    </ul>
+  </section>
+
+  <section id="execucoes">
+    <h2>Todas as execuções</h2>
+    <div class="tbl-wrap">
+      <table data-source="runs" data-row-key="run">
+        <thead>
+          <tr>
+            <th data-field="dataset">Dataset</th>
+            <th data-field="run">Execução</th>
+            <th data-field="abordagem">Abordagem</th>
+            <th data-field="val_acc">Acc. val.</th>
+            <th data-field="val_auc">AUC val.</th>
+            <th data-field="test_acc">Acc. teste</th>
+            <th data-field="test_auc">AUC teste</th>
+            <th data-field="test_bal_acc">Acc. bal. teste</th>
+            <th data-field="seg_por_epoca">s/época</th>
+            <th data-field="seg_total">s total</th>
+          </tr>
+        </thead>
+        <tbody data-draw="linhas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>Como os números são obtidos</summary>
+    <p>
+      Cada execução treina um modelo e o avalia com o melhor checkpoint salvo, escolhido pela AUC de
+      validação. A acurácia de teste usa Test-Time Augmentation e um limiar de decisão calibrado no
+      conjunto de validação — o conjunto de teste nunca é usado para escolher nada. "Acc. bal." é a
+      média entre sensibilidade e especificidade, que mostra se o modelo acerta as duas classes ou
+      apenas a majoritária. Os tempos saem de um callback que cronometra cada época na RTX 4050.
+    </p>
+  </details>
+
+</div>
+
+<script>
+  const PT = (v, d) => v == null || Number.isNaN(v)
+    ? '—' : v.toFixed(d == null ? 1 : d).replace('.', ',');
+  const PCT = (v) => v == null || Number.isNaN(v) ? '—' : PT(v) + '%';
+  window.PT = PT; window.PCT = PCT;
+
+  const ordem = window.ordem || ['BBBP', 'BACE_C', 'Toxicidade'];
+  window.ordem = ordem;
+
+  dash.calc('melhores', {
+    inputs: ['runs'],
+    title: 'Melhor execução por dataset e abordagem',
+    description: 'Maior acurácia de teste já obtida em cada dataset, separada por abordagem.',
+    fn: (runs) => {
+      const num = (x) => x === '' || x == null ? null : Number(x);
+      return ordem.map((ds) => {
+        const linhas = runs.filter((r) => r.dataset === ds);
+        const melhor = (tipo) => {
+          const sub = linhas.filter((r) => r.abordagem === tipo);
+          return sub.length ? Math.max(...sub.map((r) => num(r.test_acc) * 100)) : null;
+        };
+        const ft = melhor('Fine-tuning'), sc = melhor('CNN do zero');
+        const trivial = linhas.length ? num(linhas[0].linha_base_trivial) * 100 : null;
+        const top = [ft, sc].filter((v) => v != null);
+        return {
+          dataset: ds,
+          ft: ft == null ? null : Number(ft.toFixed(1)),
+          scratch: sc == null ? null : Number(sc.toFixed(1)),
+          trivial: trivial == null ? null : Number(trivial.toFixed(1)),
+          melhor: top.length ? Number(Math.max(...top).toFixed(1)) : null,
+        };
+      });
+    },
+  });
+
+  dash.calc('n_exec', {
+    inputs: ['runs'],
+    title: 'Execuções concluídas',
+    fn: (runs) => runs.length,
+  });
+
+  dash.calc('recorde', {
+    inputs: ['runs'],
+    title: 'Maior acurácia de teste',
+    fn: (runs) => runs.length
+      ? Number((Math.max(...runs.map((r) => Number(r.test_acc))) * 100).toFixed(1)) : null,
+  });
+
+  dash.calc('recorde_ds', {
+    inputs: ['runs'],
+    title: 'Dataset da maior acurácia de teste',
+    fn: (runs) => {
+      if (!runs.length) return null;
+      let melhor = runs[0];
+      runs.forEach((r) => { if (Number(r.test_acc) > Number(melhor.test_acc)) melhor = r; });
+      return melhor.dataset;
+    },
+  });
+</script>
+
+<script>
+  const PT = window.PT, PCT = window.PCT, ordem = window.ordem;
+  const fmtCalc = (id, fn) => dash.draw(id, (el) => {
+    const d = dash.data(id);
+    el.textContent = d.status === 'ok' && d.data != null ? fn(d.data) : '—';
+  });
+  fmtCalc('n_exec', (v) => String(v));
+  fmtCalc('recorde', (v) => PCT(v));
+  fmtCalc('recorde_ds', (v) => String(v));
+
+  const campo = (id, ds, f) => dash.draw(id, (el) => {
+    const d = dash.data('melhores');
+    const linha = d.status === 'ok' ? (d.data || []).find((r) => r.dataset === ds) : null;
+    el.textContent = linha ? PCT(linha[f]) : '—';
+  });
+  [['ft_bbbp', 'BBBP', 'ft'], ['sc_bbbp', 'BBBP', 'scratch'], ['tr_bbbp', 'BBBP', 'trivial'],
+   ['ft_bace', 'BACE_C', 'ft'], ['sc_bace', 'BACE_C', 'scratch'], ['tr_bace', 'BACE_C', 'trivial'],
+   ['ft_tox', 'Toxicidade', 'ft'], ['sc_tox', 'Toxicidade', 'scratch'],
+   ['tr_tox', 'Toxicidade', 'trivial']].forEach((a) => campo(a[0], a[1], a[2]));
+
+  const pill = (id, ds) => dash.draw(id, (el) => {
+    const d = dash.data('melhores');
+    const linha = d.status === 'ok' ? (d.data || []).find((r) => r.dataset === ds) : null;
+    if (!linha || linha.melhor == null) { el.textContent = 'ainda sem execuções'; el.style.color = ''; return; }
+    const ganho = linha.melhor - linha.trivial;
+    el.textContent = (ganho >= 0 ? '+' : '−') + PT(Math.abs(ganho)) + ' p.p. sobre a classe majoritária';
+    el.style.color = ganho >= 5 ? 'var(--color-ok)' : ganho > 0 ? 'var(--color-warn)' : 'var(--color-bad)';
+  });
+  pill('pill_bbbp', 'BBBP'); pill('pill_bace', 'BACE_C'); pill('pill_tox', 'Toxicidade');
+
+  dash.draw('m_sweep', (el) => {
+    const d = dash.data('melhores');
+    const prontos = d.status === 'ok'
+      ? (d.data || []).filter((r) => r.ft != null && r.scratch != null).length : 0;
+    el.textContent = prontos === 3 ? '✓' : '·';
+  });
+  dash.draw('t_sweep', (el) => {
+    const d = dash.data('melhores');
+    const prontos = d.status === 'ok'
+      ? (d.data || []).filter((r) => r.ft != null && r.scratch != null).length : 0;
+    el.textContent = prontos === 3
+      ? 'Busca de configuração concluída nos três datasets'
+      : `Busca de configuração nos três datasets (${prontos} de 3 completos)`;
+  });
+</script>
+
+<script>
+  const PT = window.PT, PCT = window.PCT, ordem = window.ordem;
+  dash.draw('linhas', (tbody) => {
+    const d = dash.data('runs');
+    if (d.status !== 'ok') { tbody.replaceChildren(); return; }
+    const num = (x) => Number(x);
+    const linhas = (d.data || []).slice().sort((a, b) =>
+      ordem.indexOf(a.dataset) - ordem.indexOf(b.dataset) || num(b.test_acc) - num(a.test_acc));
+    tbody.replaceChildren(...linhas.map((r) => {
+      const tr = document.createElement('tr');
+      [r.dataset, r.run, r.abordagem,
+       PCT(num(r.val_acc) * 100), PT(num(r.val_auc), 3),
+       PCT(num(r.test_acc) * 100), PT(num(r.test_auc), 3), PCT(num(r.test_bal_acc) * 100),
+       PT(num(r.seg_por_epoca)), PT(num(r.seg_total), 0)
+      ].forEach((v) => {
+        const td = document.createElement('td');
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      return tr;
+    }));
+  });
+</script>
+
+<script>
+  const PT = window.PT, PCT = window.PCT, ordem = window.ordem;
+  dash.draw('grafico', {
+    mount: (el) => {
+      el.replaceChildren();
+      const tip = document.createElement('div');
+      tip.className = 'tip';
+      tip.hidden = true;
+      el.appendChild(tip);
+      const svg = d3.select(el).append('svg')
+        .attr('width', '100%')
+        .attr('role', 'img')
+        .attr('aria-label', 'Acurácia de teste de cada execução, agrupada por dataset');
+      return { svg, tip };
+    },
+    update: (el, feito) => {
+      const d = dash.data('runs');
+      const { svg, tip } = feito;
+      svg.selectAll('*').remove();
+      if (d.status !== 'ok' || !(d.data || []).length) {
+        svg.attr('height', 60).append('text')
+          .attr('x', 0).attr('y', 30)
+          .attr('fill', 'var(--color-fg-muted)')
+          .style('font-size', 'var(--cds-font-size-caption)')
+          .text(d.status === 'error' ? 'Falha ao carregar' : 'Sem execuções ainda');
+        return;
+      }
+      const dados = (d.data || []).map((r) => ({
+        dataset: r.dataset, run: r.run, abordagem: r.abordagem,
+        acc: Number(r.test_acc) * 100, trivial: Number(r.linha_base_trivial) * 100,
+      })).sort((a, b) => ordem.indexOf(a.dataset) - ordem.indexOf(b.dataset) || b.acc - a.acc);
+
+      const w = el.clientWidth || 600;
+      const alturaLinha = 22;
+      const rotulo = (r) => `${r.dataset} · ${r.run}`;
+      // mede o rótulo mais largo já desenhado, para dimensionar a margem esquerda
+      const medidor = svg.append('g').style('visibility', 'hidden');
+      let larguraMax = 0;
+      dados.forEach((r) => {
+        const t = medidor.append('text')
+          .style('font-size', 'var(--cds-font-size-caption)')
+          .text(rotulo(r));
+        larguraMax = Math.max(larguraMax, t.node().getComputedTextLength());
+      });
+      medidor.remove();
+      const m = { top: 26, right: 14, bottom: 30,
+                  left: Math.min(Math.ceil(larguraMax) + 12, Math.max(90, w * 0.45)) };
+      const h = m.top + m.bottom + dados.length * alturaLinha;
+      svg.attr('height', h).attr('viewBox', `0 0 ${w} ${h}`);
+
+      const x = d3.scaleLinear().domain([40, 100]).range([m.left, w - m.right]);
+      const y = d3.scaleBand().domain(dados.map((r) => r.run + '|' + r.dataset))
+        .range([m.top, h - m.bottom]).padding(0.25);
+
+      const eixoX = svg.append('g').attr('transform', `translate(0,${h - m.bottom})`)
+        .call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(w / 90))).tickFormat((v) => v + '%'));
+      eixoX.selectAll('text').style('font-size', 'var(--cds-font-size-caption)')
+        .style('fill', 'var(--cds-text-secondary)');
+      eixoX.selectAll('line, path').style('stroke', 'var(--cds-chart-axis)');
+
+      svg.append('g').selectAll('line').data(x.ticks(Math.max(3, Math.floor(w / 90)))).join('line')
+        .attr('x1', x).attr('x2', x).attr('y1', m.top - 6).attr('y2', h - m.bottom)
+        .style('stroke', 'var(--cds-chart-grid)');
+
+      const cor = (r) => r.abordagem === 'Fine-tuning' ? dash.colors[0] : dash.colors[1];
+
+      svg.append('g').selectAll('rect').data(dados).join('rect')
+        .attr('x', x(40))
+        .attr('y', (r) => y(r.run + '|' + r.dataset))
+        .attr('height', y.bandwidth())
+        .attr('width', (r) => Math.max(0, x(r.acc) - x(40)))
+        .attr('rx', 2)
+        .style('fill', cor)
+        .on('pointerenter pointermove', (ev, r) => {
+          tip.hidden = false;
+          tip.textContent = `${r.dataset} · ${r.run} · ${r.abordagem}: ${PCT(r.acc)}`;
+          const caixa = el.getBoundingClientRect();
+          const px = Math.min(Math.max(ev.clientX - caixa.left + 12, 4),
+                              Math.max(4, caixa.width - tip.offsetWidth - 4));
+          tip.style.left = px + 'px';
+          tip.style.top = (ev.clientY - caixa.top - tip.offsetHeight - 10) + 'px';
+        })
+        .on('pointerleave', () => { tip.hidden = true; });
+
+      svg.append('g').selectAll('text').data(dados).join('text')
+        .attr('x', m.left - 8)
+        .attr('y', (r) => y(r.run + '|' + r.dataset) + y.bandwidth() / 2)
+        .attr('dy', '0.35em').attr('text-anchor', 'end')
+        .style('font-size', 'var(--cds-font-size-caption)')
+        .style('fill', 'var(--cds-text-secondary)')
+        .each(function (r) {
+          const t = d3.select(this).text(rotulo(r));
+          let txt = rotulo(r);
+          while (t.node().getComputedTextLength() > m.left - 10 && txt.length > 4) {
+            txt = txt.slice(0, -2);
+            t.text(txt + '…');
+          }
+        });
+
+      const porDataset = d3.group(dados, (r) => r.dataset);
+      svg.append('g').selectAll('line').data([...porDataset]).join('line')
+        .attr('x1', (g) => x(g[1][0].trivial)).attr('x2', (g) => x(g[1][0].trivial))
+        .attr('y1', (g) => d3.min(g[1], (r) => y(r.run + '|' + r.dataset)) - 2)
+        .attr('y2', (g) => d3.max(g[1], (r) => y(r.run + '|' + r.dataset)) + y.bandwidth() + 2)
+        .style('stroke', 'var(--cds-chart-status-critical)')
+        .style('stroke-dasharray', '3 3');
+
+      svg.append('text').attr('x', m.left).attr('y', 14)
+        .style('font-size', 'var(--cds-font-size-caption)')
+        .style('fill', 'var(--cds-text-secondary)')
+        .text('tracejado = acerto da classe majoritária do dataset');
+    },
+  });
+</script>

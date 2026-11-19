@@ -1,0 +1,18 @@
+# Ambiente
+.venv/
+
+# Pesos e cache: grandes demais para o Git (13 GB de checkpoints, 2,2 GB de cache)
+*.h5
+*.keras
+exp/_cache/
+exp/*.lock
+exp/PIPELINE_DONE
+exp/NOTEBOOKS_DONE
+
+# Logs de execução
+exp/*.log
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
